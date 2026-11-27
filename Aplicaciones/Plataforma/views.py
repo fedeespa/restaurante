@@ -3,9 +3,7 @@ from .models import Reservas, Usuarios, Producto
 from .carrito import Carrito
 
 # Create your views here.
-def home(request):
-    reservaslistadas=Reservas.objects.all()
-    return render(request,"gestionReservas.html",{"reservas":reservaslistadas})
+
 def registrarReserva(request):
     codigo=request.POST['txtcodigo']
     nombre=request.POST['txtnombre']
