@@ -1,5 +1,7 @@
 from django.shortcuts import redirect, render
-from .models import Reservas, Usuarios
+from .models import Reservas, Usuarios, Producto
+from .carrito import Carrito
+
 # Create your views here.
 def home(request):
     reservaslistadas=Reservas.objects.all()
@@ -58,3 +60,37 @@ def registro(request):
     except:
         flag=True
         return render(request,"registrarse.html",{"flag":flag})
+
+
+
+# ... tus vistas existentes de reservas, login y registro ...
+
+def agregar_producto(request, producto_id):
+    carrito = Carrito(request)
+    producto = Producto.objects.get(id=producto_id)
+    carrito.agregar(producto=producto)
+    return redirect('/inicio')
+
+def eliminar_producto(request, producto_id):
+    carrito = Carrito(request)
+    producto = Producto.objects.get(id=producto_id)
+    carrito.eliminar(producto=producto)
+    return redirect('/inicio')
+
+def restar_producto(request, producto_id):
+    carrito = Carrito(request)
+    producto = Producto.objects.get(id=producto_id)
+    carrito.restar(producto=producto)
+    return redirect('/inicio')
+
+def limpiar_carrito(request):
+    carrito = Carrito(request)
+    carrito.limpiar()
+    return redirect('/inicio')
+def home(request):
+    reservaslistadas = Reservas.objects.all()
+    productos = Producto.objects.all()
+    return render(request, "gestionReservas.html", {
+        "reservas": reservaslistadas,
+        "productos": productos,
+    })
