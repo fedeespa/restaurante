@@ -3,7 +3,9 @@ from .models import Reservas, Usuarios, Producto
 from .carrito import Carrito
 
 # Create your views here.
-
+def home(request):
+    reservaslistadas=Reservas.objects.all()
+    return render(request,"gestionReservas.html",{"reservas":reservaslistadas})
 def registrarReserva(request):
     codigo=request.POST['txtcodigo']
     nombre=request.POST['txtnombre']
@@ -67,28 +69,33 @@ def agregar_producto(request, producto_id):
     carrito = Carrito(request)
     producto = Producto.objects.get(id=producto_id)
     carrito.agregar(producto=producto)
-    return redirect('/inicio')
+    return redirect('/carrito')
 
 def eliminar_producto(request, producto_id):
     carrito = Carrito(request)
     producto = Producto.objects.get(id=producto_id)
     carrito.eliminar(producto=producto)
-    return redirect('/inicio')
+    return redirect('/carrito')
 
 def restar_producto(request, producto_id):
     carrito = Carrito(request)
     producto = Producto.objects.get(id=producto_id)
     carrito.restar(producto=producto)
-    return redirect('/inicio')
+    return redirect('/carrito')
 
 def limpiar_carrito(request):
     carrito = Carrito(request)
     carrito.limpiar()
-    return redirect('/inicio')
+    return redirect('/carrito')
+
 def home(request):
     reservaslistadas = Reservas.objects.all()
-    productos = Producto.objects.all()
+    
     return render(request, "gestionReservas.html", {
         "reservas": reservaslistadas,
-        "productos": productos,
+        
     })
+
+def ver_carrito(request):
+    productos = Producto.objects.all()
+    return render(request, "gestionProductos.html",{"productos": productos})
